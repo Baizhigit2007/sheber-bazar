@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Себет{% endblock %}
+{% block content %}
+<h1>Сатып алу себеті</h1>
+<div id="cart"></div>
+<div class="panel" id="checkout" style="display:none">
+ <h2 style="margin-top:0">Тапсырысты рәсімдеу</h2>
+ <div class="row2"><input id="address" placeholder="Жеткізу мекенжайы"><input id="phone" placeholder="+77011234567" style="max-width:220px"></div>
+ <p><button class="btn" onclick="checkout()">Тапсырыс беру</button></p>
+ <div id="msg" class="msg"></div>
+</div>
+<script>
+async function load(){
+  if(!Api.token()) return location.href='/login';
+  const c = await Api.call('/api/cart');
+  if(!c.items.length){ cart.innerHTML='<p>Себет бос. <a href="/">Каталогқа өту</a></p>'; checkoutEl().style.display='none'; return; }
+  cart.innerHTML = `<table><tr><th>Бұйым</th><th>Бағасы</th><th>Саны</th><th>Сомасы</th><th></th></tr>` +
+   c.items.map(i=>`<tr><td><a href="/product/${i.product.id}">${i.product.title}</a></td><td>${Api.money(i.product.price)}</td>
+   <td><input class="qty" type="number" min="1" value="${i.quantity}" onchange="setQty(${i.product.id},this.value)"></td>
+   <td>${Api.money(i.subtotal)}</td><td><button class="btn small ghost" onclick="del(${i.product.id})">Жою</button></td></tr>`).join('') +
+   `<tr><th colspan="3">Барлығы (${c.count} дана)</th><th colspan="2">${Api.money(c.total)}</th></tr></table>`;
+  checkoutEl().style.display='block';
+}
+const checkoutEl=()=>document.getElementById('checkout');
+async function setQty(id,q){ try{ await Api.call('/api/cart/items/'+id,{method:'PATCH',body:JSON.stringify({quantity:+q})}); }catch(e){alert(e)} load(); refreshNav(); }
+async function del(id){ await Api.call('/api/cart/items/'+id,{method:'DELETE'}); load(); refreshNav(); }
+async function checkout(){
+  try{ const o = await Api.call('/api/orders',{method:'POST',body:JSON.stringify({address:address.value,phone:phone.value})});
+       location.href='/account?ok='+o.id; }catch(e){ show(msg,e); }
+}
+load();
+</script>
+{% endblock %}

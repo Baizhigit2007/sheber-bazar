@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Шебер Базар{% endblock %} — қолөнер маркетплейсі</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><svg width="30" height="30" viewBox="0 0 100 70"><path d="M50 66 V40 M50 40 C50 22 62 10 76 12 C90 14 94 30 84 37 C76 43 66 36 71 28 M50 40 C50 22 38 10 24 12 C10 14 6 30 16 37 C24 43 34 36 29 28" fill="none" stroke="#F4C9A8" stroke-width="7" stroke-linecap="round"/></svg>Шебер<span>Базар</span></a>
+  <nav><a href="/">Каталог</a><a href="/docs">API</a><span id="auth-nav"></span></nav>
+</div></header>
+<div class="orn"></div>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer>© 2026 «Шебер Базар» — қолөнер бұйымдарын сатуға арналған маркетплейс (оқу жобасы)</footer>
+</body></html>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Әкімші панелі{% endblock %}
+{% block content %}
+<h1>Әкімші панелі</h1>
+<div class="panel"><h2 style="margin-top:0">Жаңа бұйым қосу</h2>
+ <div class="row2"><input id="title" placeholder="Атауы"><input id="material" placeholder="Материалы"><input id="price" placeholder="Бағасы"><input id="stock" placeholder="Саны"></div>
+ <p class="row2"><select id="category">{% for c in categories %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+ <select id="master"></select></p>
+ <textarea id="description" rows="2" placeholder="Сипаттамасы"></textarea>
+ <p><button class="btn" onclick="create()">Қосу</button></p><div id="msg" class="msg"></div>
+</div>
+<div class="panel"><h2 style="margin-top:0">Бұйымдар</h2><div id="products"></div></div>
+<div class="panel"><h2 style="margin-top:0">Тапсырыстар</h2><div id="orders"></div></div>
+<script>
+async function load(){
+  try{ const me=await Api.call('/api/auth/me'); if(me.role!=='admin') throw 'Бұл бет тек әкімшіге арналған'; }
+  catch(e){ document.querySelector('main').innerHTML='<p class="msg err">'+e+'</p>'; return; }
+  const ms=await Api.call('/api/masters'); master.innerHTML=ms.map(m=>`<option value="${m.id}">${m.name}</option>`).join('');
+  const ps=await Api.call('/api/products?size=50');
+  products.innerHTML='<table><tr><th>ID</th><th>Атауы</th><th>Санаты</th><th>Бағасы</th><th>Саны</th><th></th></tr>'+
+   ps.items.map(p=>`<tr><td>${p.id}</td><td>${p.title}</td><td>${p.category.name}</td><td>${Api.money(p.price)}</td><td>${p.stock}</td>
+   <td><button class="btn small ghost" onclick="edit(${p.id},${p.price})">Баға</button> <button class="btn small" onclick="removeP(${p.id})">Жою</button></td></tr>`).join('')+'</table>';
+  const os=await Api.call('/api/orders');
+  orders.innerHTML=os.length?'<table><tr><th>№</th><th>Сомасы</th><th>Телефон</th><th>Мәртебесі</th></tr>'+os.map(o=>`<tr><td>${o.id}</td><td>${Api.money(o.total)}</td><td>${o.phone}</td>
+   <td><select onchange="setStatus(${o.id},this.value)">${['new','paid','shipped','done','cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')+'</table>':'<p>Тапсырыс жоқ.</p>';
+}
+async function create(){
+  try{ await Api.call('/api/products',{method:'POST',body:JSON.stringify({title:title.value,material:material.value,price:price.value,stock:+stock.value,
+       category_id:+category.value,master_id:+master.value,description:description.value})}); show(msg,'Бұйым қосылды',true); load(); }
+  catch(e){ show(msg,e); }
+}
+async function edit(id,old){ const v=prompt('Жаңа баға',old); if(v) { try{await Api.call('/api/products/'+id,{method:'PATCH',body:JSON.stringify({price:v})});}catch(e){alert(e)} load(); } }
+async function removeP(id){ if(confirm('Жою керек пе?')){ await Api.call('/api/products/'+id,{method:'DELETE'}); load(); } }
+async function setStatus(id,s){ await Api.call(`/api/orders/${id}/status`,{method:'PATCH',body:JSON.stringify({status:s})}); }
+load();
+</script>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Жеке кабинет{% endblock %}
+{% block content %}
+<h1>Жеке кабинет</h1>
+<div id="okmsg" class="msg"></div>
+<div class="panel" id="profile"></div>
+<div class="panel"><h2 style="margin-top:0">Тапсырыстар тарихы</h2><div id="orders"></div></div>
+<div class="panel"><h2 style="margin-top:0">Таңдаулылар</h2><div id="wish"></div></div>
+<script>
+const ST={new:'Жаңа',paid:'Төленді',shipped:'Жіберілді',done:'Жеткізілді',cancelled:'Бас тартылды'};
+async function load(){
+  if(!Api.token()) return location.href='/login';
+  const ok=new URLSearchParams(location.search).get('ok'); if(ok) show(okmsg,`№${ok} тапсырыс сәтті рәсімделді!`,true);
+  const me=await Api.call('/api/auth/me');
+  profile.innerHTML=`<b>${me.full_name}</b> · ${me.email} · рөлі: ${me.role==='admin'?'әкімші':'сатып алушы'}`;
+  const os=await Api.call('/api/orders/my');
+  orders.innerHTML = os.length? `<table><tr><th>№</th><th>Күні</th><th>Бұйымдар</th><th>Сомасы</th><th>Мәртебесі</th></tr>`+
+   os.map(o=>`<tr><td>${o.id}</td><td>${new Date(o.created_at).toLocaleDateString('ru-RU')}</td><td>${o.items.map(i=>i.title+' × '+i.quantity).join('<br>')}</td><td>${Api.money(o.total)}</td><td><span class="status">${ST[o.status]}</span></td></tr>`).join('')+'</table>' : '<p>Тапсырыс жоқ.</p>';
+  const w=await Api.call('/api/wishlist');
+  wish.innerHTML = w.length? w.map(p=>`<a href="/product/${p.id}">${p.title}</a>`).join(' · ') : '<p>Тізім бос.</p>';
+}
+load();
+</script>
+{% endblock %}

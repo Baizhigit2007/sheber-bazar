@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Кіру{% endblock %}
+{% block content %}
+<form class="form" onsubmit="login(event)">
+ <h1>Жүйеге кіру</h1>
+ <label>Email</label><input id="email" type="email" required>
+ <label>Құпиясөз</label><input id="password" type="password" required>
+ <p><button class="btn" style="width:100%">Кіру</button></p>
+ <p>Аккаунтыңыз жоқ па? <a href="/register">Тіркелу</a></p>
+ <div id="msg" class="msg"></div>
+</form>
+<script>
+async function login(e){
+  e.preventDefault();
+  const body = new URLSearchParams({username: email.value, password: password.value});
+  const r = await fetch('/api/auth/token', {method:'POST', body});
+  const d = await r.json();
+  if(!r.ok) return show(msg, Api.errorText(d, r.status));
+  localStorage.setItem('token', d.access_token); location.href = '/';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Тіркелу{% endblock %}
+{% block content %}
+<form class="form" onsubmit="reg(event)">
+ <h1>Тіркелу</h1>
+ <label>Аты-жөні</label><input id="full_name" required>
+ <label>Email</label><input id="email" type="email" required>
+ <label>Құпиясөз (кемінде 8 таңба, әріп пен цифр)</label><input id="password" type="password" required>
+ <p><button class="btn" style="width:100%">Тіркелу</button></p>
+ <div id="msg" class="msg"></div>
+</form>
+<script>
+async function reg(e){
+  e.preventDefault();
+  try{
+    await Api.call('/api/auth/register',{method:'POST',body:JSON.stringify({full_name:full_name.value,email:email.value,password:password.value})});
+    show(msg,'Тіркелу сәтті өтті. Енді жүйеге кіріңіз.',true); setTimeout(()=>location.href='/login',1200);
+  }catch(err){ show(msg, err); }
+}
+</script>
+{% endblock %}
