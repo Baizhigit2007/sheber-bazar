@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шебер Базар</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the coursework marketplace itself, calm and tidy
+   IDEA: a craft bazaar stall — felt, clay, wood and silver laid out on cards
+   PICTURE: flat illustrated wares on warm tiles, ornament strip under the header
+   COLOUR and TYPE: deep teal header, terracotta buttons, warm cream ground; Inter
+   LAYOUT: header, banner, filter column + 4-column grid; product, cart, cabinet, admin views */
+:root{color-scheme:light;--teal:#1f5a55;--teal2:#2b6f69;--terra:#b5532e;--terra2:#9c4524;--brown:#8a3b1e;--bg:#fbf6ef;--card:#fffdf9;--sand:#f1e4d6;--line:#eadfce;--ink:#2a2420;--muted:#7a6f66;--gold:#d9a441}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit}
+header{background:var(--teal);color:#fff;position:sticky;top:0;z-index:5}
+.hd{max-width:1180px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:24px;color:#fff}.logo b{color:#f0c79b;font-weight:800}.logo:hover{text-decoration:none}
+nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap;align-items:center}nav a{color:#fff;font-size:16px}
+.badge{background:var(--terra);color:#fff;border-radius:10px;font-size:12px;padding:1px 7px;margin-left:4px;font-weight:700}
+.orn{height:10px;background:repeating-linear-gradient(90deg,var(--terra) 0 10px,#f0c79b 10px 20px,var(--bg) 20px 22px)}
+main{max-width:1180px;margin:auto;padding:24px 20px 60px}
+.hero{background:var(--sand);border-radius:18px;padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.hero h1{margin:0 0 6px;color:var(--brown);font-size:clamp(24px,3vw,32px);line-height:1.15;text-wrap:balance}.hero p{margin:0;color:var(--muted)}
+.hero .cnt{color:var(--teal);font-weight:800;font-size:18px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.side h3{margin:0 0 10px;font-size:17px}.side label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+input,select,textarea{width:100%;border:1px solid #ddd2c3;border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;color:var(--ink)}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--teal2);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{background:var(--terra);color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer;min-height:44px}.btn:hover{background:var(--terra2)}
+.btn.sm{padding:6px 12px;min-height:34px;font-size:13px;border-radius:9px}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}.btn.ghost:hover{background:#eef5f4}
+.btn.full{width:100%;margin-top:16px}
+.found{color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(80,50,20,.1)}
+.art{aspect-ratio:300/220;display:block;width:100%;height:auto}
+.cb{padding:14px;display:flex;flex-direction:column;flex:1}
+.cat{color:var(--terra);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.cb h4{margin:3px 0 4px;font-size:16px;line-height:1.3}.who{color:var(--muted);font-size:13px;margin-bottom:12px}
+.row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{color:var(--teal);font-weight:800;white-space:nowrap}
+.pager{display:flex;gap:8px;justify-content:center;margin-top:22px}
+.pager button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}.pager .on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.back{display:inline-block;margin-bottom:18px}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:28px}
+.pd .art{border-radius:14px}
+.pd h1{margin:4px 0;font-size:28px;line-height:1.2}.stars{color:var(--gold);font-size:14px}
+.big{color:var(--teal);font-size:30px;font-weight:800;margin:20px 0}
+.meta{color:var(--muted);font-size:14px;line-height:1.8}.meta b{color:#4a403a}
+.buy{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}.buy input{width:80px}
+.rev{margin-top:20px;padding:24px}.rev h2{margin:0 0 12px}.rv{border-top:1px solid var(--line);padding:12px 0}
+.rform{display:grid;grid-template-columns:100px minmax(0,1fr) auto;gap:10px}
+.empty{text-align:center;color:var(--muted);padding:40px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;flex-wrap:wrap;gap:12px}
+.st{font-size:12px;padding:3px 9px;border-radius:20px;font-weight:600;background:#fde9dc;color:var(--terra2)}.st.ok{background:#dcefe9;color:var(--teal)}
+.modal{position:fixed;inset:0;background:rgba(30,25,20,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.modal.on{display:flex}
+.modal .box{width:min(400px,100%)}.modal h2{margin:0 0 6px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
+.err{color:#b3261e;font-size:13px;margin-top:6px;min-height:18px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--teal);color:#fff;padding:12px 20px;border-radius:12px;transition:transform .25s;z-index:30;font-weight:600}.toast.on{transform:translateX(-50%)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stats .box b{display:block;font-size:30px;color:var(--terra)}
+.api{font-family:ui-monospace,Menlo,monospace;font-size:14px}.m{display:inline-block;width:64px;text-align:center;border-radius:6px;color:#fff;font-weight:700;font-size:12px;padding:3px 0;margin-right:10px}
+.GET{background:#2b6f69}.POST{background:#b5532e}.PUT,.PATCH{background:#c48a1c}.DELETE{background:#a33}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px;border-top:1px solid var(--line)}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}.pd{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){nav{gap:14px}.rform{grid-template-columns:minmax(0,1fr)}.hero{padding:22px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <a class="logo" href="#catalog"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#f0c79b" stroke-width="2.4" stroke-linecap="round"><path d="M13 21V9M13 9C13 3 7 1 4 4s0 8 4 6M13 9c0-6 6-8 9-5s0 8-4 6"/></svg>Шебер <b>Базар</b></a>
+    <nav id="nav"></nav>
+  </div>
+  <div class="orn"></div>
+</header>
+<main id="app"></main>
+<footer>© 2026 Шебер Базар · Қолөнер бұйымдарының маркетплейсі · FastAPI + Jinja2 · курстық жұмыс демонстрациясы (деректер үлгі ретінде берілген)</footer>
+
+<div class="modal" id="auth"><div class="box">
+  <div class="tabs"><button class="btn sm" id="tLogin">Кіру</button><button class="btn sm ghost" id="tReg">Тіркелу</button></div>
+  <form id="authF">
+    <div id="nameW"><label>Аты-жөні</label><input id="aName" autocomplete="name"></div>
+    <label>Email</label><input id="aEmail" autocomplete="email" placeholder="example@mail.kz">
+    <label>Құпиясөз</label><input id="aPass" type="password" autocomplete="current-password">
+    <div class="err" id="aErr"></div>
+    <button class="btn full" id="aBtn">Кіру</button>
+  </form>
+  <p class="note">Әкімші ретінде кіру: admin@sheber.kz / admin1234</p>
+  <button class="btn ghost full" id="aClose">Жабу</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const CATS=["Киіз бұйымдар","Керамика","Ағаш бұйымдар","Зергерлік бұйымдар","Былғары бұйымдар","Кесте және тоқыма"];
+const MASTERS={a:["Айгүл Сейітова","Көкшетау","Киіз басу өнерімен 15 жыл айналысады, ұлттық өрнектерді қолданады."],b:["Бауыржан Қасымов","Астана","Ағаш пен былғарыдан бұйым жасайтын шебер, 10 жылдық тәжірибесі бар."],s:["Сәуле Нұрланқызы","Алматы","Күмістен зергерлік бұйымдар жасайды, ақық пен көгілдір тасты қолданады."],e:["Ержан Төлеуов","Түркістан","Отбасылық керамика шеберханасының иесі, қыштан ыдыс жасайды."]};
+const P=[
+ [1,"Сырмақ «Қошқар мүйіз»",0,"a",85000,3,"қой жүні","Қолмен басылған екі түсті сырмақ, өлшемі 150×220 см. Қошқар мүйіз өрнегімен безендірілген.","rug"],
+ [2,"Киіз шәркей",0,"a",9500,12,"қой жүні","Жылы әрі жеңіл киіз үй аяқкиімі, өлшемдері 36–44.","slip"],
+ [3,"Киіз үй сувенирі",0,"a",16000,6,"киіз, ағаш","Кішкентай киіз үй макеті, сыйлыққа арналған.","yurt"],
+ [4,"Кесе «Ақ жол»",1,"e",4500,20,"қыш","Қолмен боялған шай кесесі, көлемі 200 мл.","bowl"],
+ [5,"Құмыра «Сазды»",1,"e",18000,5,"қыш","Сүт пен су құюға арналған дәстүрлі құмыра.","jug"],
+ [6,"Табақ «Дастарқан»",1,"e",11000,8,"қыш","Ет тартуға арналған өрнекті табақ, диаметрі 32 см.","plate"],
+ [7,"Ою-өрнекті сандық",2,"b",65000,2,"қайың","Қолмен оюланған ағаш сандық, жезбен қапталған.","chest"],
+ [8,"Домбыра «Сарыарқа»",2,"b",145000,2,"тұт ағашы","Концерттік екі ішекті домбыра, қолмен жиналған.","dombyra"],
+ [9,"Күміс білезік «Ақық»",3,"s",38000,6,"күміс, ақық","925 сынамалы күміс білезік, үш ақық тасымен.","bracelet"],
+ [10,"Сырға «Аймоншақ»",3,"s",24000,7,"күміс","Ай пішінді дәстүрлі күміс сырға.","earrings"],
+ [11,"Былғары әмиян",4,"b",15000,10,"табиғи былғары","Қошқар мүйіз өрнегі басылған былғары әмиян.","wallet"],
+ [12,"Белдік «Батыр»",4,"b",22000,7,"табиғи былғары, жез","Жез айылбасы бар ер адамның белдігі.","belt"],
+ [13,"Тұскиіз «Бәйтерек»",5,"a",48000,3,"мақпал, жібек жіп","Қолмен кестеленген қабырға кілемі, 120×80 см.","wall"],
+ [14,"Кестеленген жастық",5,"a",12500,9,"мақта, жібек жіп","Ұлттық өрнекпен кестеленген диван жастығы.","pillow"]
+].map(r=>({id:r[0],title:r[1],cat:r[2],m:r[3],price:r[4],stock:r[5],mat:r[6],desc:r[7],art:r[8]}));
+const REV={1:[["Әлия Серікқызы",5,"Өте сапалы сырмақ, түстері суреттегідей. Рахмет шеберге!"],["Данияр Қайратұлы",4,"Әдемі, бірақ жеткізу екі күнге кешікті."]],4:[["Гүлнар А.",5,"Кесе өте әдемі, сыйлыққа алдым."]],8:[["Нұрлан Б.",5,"Дыбысы керемет, қолға ыңғайлы."]]};
+const BG=["#f1e4d6","#f3e6d8","#efe7dc","#f5eaee","#eee2d4","#f6e5dc"];
+const ART={
+ rug:`<rect x="70" y="40" width="160" height="125" rx="6" fill="#8e3b1f"/><rect x="82" y="52" width="136" height="101" fill="#c96a43"/>${[0,1].map(r=>[0,1].map(c=>`<path d="M${100+c*60} ${92+r*34}c0-12 14-12 14 0s14 12 14 0c0-12 14-12 14 0" fill="none" stroke="#f3dcc0" stroke-width="5" stroke-linecap="round"/>`).join('')).join('')}${Array.from({length:12},(_,i)=>`<rect x="${78+i*13}" y="165" width="3" height="12" fill="#8e3b1f"/>`).join('')}`,
+ slip:`<path d="M60 150c0-30 20-50 50-50h20c18 0 28 12 28 28v22z" fill="#9a9184"/><path d="M150 150c0-30 20-50 50-50h20c18 0 28 12 28 28v22z" fill="#b2a998"/><path d="M80 128c8-6 16-6 24 0M170 128c8-6 16-6 24 0" stroke="#b5532e" stroke-width="4" fill="none"/>`,
+ yurt:`<path d="M70 120q80-70 160 0z" fill="#f4ece0" stroke="#c9b59a" stroke-width="3"/><rect x="74" y="118" width="152" height="52" fill="#fbf4ea" stroke="#c9b59a" stroke-width="3"/><path d="M74 132h152" stroke="#b5532e" stroke-width="6"/><rect x="136" y="138" width="28" height="32" fill="#8e3b1f"/><circle cx="150" cy="74" r="7" fill="#b5532e"/>`,
+ bowl:`<path d="M80 95h140q-8 60-70 60t-70-60z" fill="#fff" stroke="#8a5a2b" stroke-width="5"/><path d="M98 112c0-8 10-8 10 0s10 8 10 0M132 112c0-8 10-8 10 0s10 8 10 0M166 112c0-8 10-8 10 0s10 8 10 0" fill="none" stroke="#8a5a2b" stroke-width="3"/><rect x="128" y="155" width="44" height="10" rx="3" fill="#8a5a2b"/>`,
+ jug:`<path d="M120 60h50l-6 20q36 30 26 70q-6 22-40 22h-14q-34 0-40-22q-10-40 26-70z" fill="#c4703f"/><path d="M190 95q30 10 8 45" fill="none" stroke="#a65a30" stroke-width="8"/><path d="M110 120h70" stroke="#f3dcc0" stroke-width="5"/><path d="M122 138c0-8 10-8 10 0s10 8 10 0s10-8 10 0s10 8 10 0" fill="none" stroke="#f3dcc0" stroke-width="3"/>`,
+ plate:`<ellipse cx="150" cy="115" rx="92" ry="50" fill="#fff" stroke="#2b6f69" stroke-width="5"/><ellipse cx="150" cy="115" rx="60" ry="30" fill="none" stroke="#b5532e" stroke-width="4"/><path d="M135 115c0-9 15-9 15 0s15 9 15 0" fill="none" stroke="#2b6f69" stroke-width="4"/>`,
+ chest:`<rect x="85" y="70" width="130" height="24" fill="#6b3a1c"/><rect x="92" y="94" width="116" height="70" fill="#7d4a24"/><path d="M128 135c0-12 10-12 10 0M162 135c0-12-10-12-10 0M138 135q12-14 24 0" fill="none" stroke="#f3dcc0" stroke-width="4" stroke-linecap="round"/><rect x="143" y="88" width="14" height="12" rx="2" fill="#e0b04f"/>`,
+ dombyra:`<g transform="rotate(-30 150 110)"><rect x="143" y="20" width="14" height="110" rx="3" fill="#7a3f1d"/><rect x="140" y="16" width="20" height="16" rx="3" fill="#b5532e"/><ellipse cx="150" cy="160" rx="38" ry="30" fill="#a35a2a"/><path d="M146 30v150M154 30v150" stroke="#f3e2c8" stroke-width="1.5"/><circle cx="150" cy="158" r="5" fill="#5a2c12"/></g>`,
+ bracelet:`<ellipse cx="150" cy="112" rx="72" ry="40" fill="none" stroke="#b8bcc2" stroke-width="16"/><ellipse cx="150" cy="112" rx="72" ry="40" fill="none" stroke="#9aa0a8" stroke-width="2" stroke-dasharray="6 6"/><circle cx="105" cy="140" r="9" fill="#2a9d8f"/><circle cx="150" cy="152" r="9" fill="#2a9d8f"/><circle cx="195" cy="140" r="9" fill="#2a9d8f"/>`,
+ earrings:`${[115,185].map(x=>`<path d="M${x} 50v28" stroke="#9aa0a8" stroke-width="3"/><circle cx="${x}" cy="84" r="8" fill="#b8bcc2"/><path d="M${x-24} 110h48q-6 28-24 28t-24-28z" fill="#b8bcc2"/><circle cx="${x}" cy="118" r="6" fill="#c0392b"/>`).join('')}`,
+ wallet:`<rect x="90" y="72" width="120" height="90" rx="10" fill="#7a3f1d"/><path d="M90 98q60 26 120 0V82q0-10-10-10H100q-10 0-10 10z" fill="#5e2f14"/><rect x="96" y="78" width="108" height="78" rx="6" fill="none" stroke="#e8cfae" stroke-width="2" stroke-dasharray="5 4"/><circle cx="150" cy="104" r="6" fill="#e0b04f"/><path d="M134 135c0-9 8-9 8 0s8 9 8 0s8-9 8 0" fill="none" stroke="#f3dcc0" stroke-width="3"/>`,
+ belt:`<path d="M50 100q100-22 200 0v24q-100-22-200 0z" fill="#6b3a1c"/><rect x="130" y="92" width="36" height="28" rx="4" fill="none" stroke="#e0b04f" stroke-width="5"/><circle cx="78" cy="110" r="4" fill="#e0b04f"/><circle cx="98" cy="107" r="4" fill="#e0b04f"/>`,
+ wall:`<rect x="85" y="40" width="130" height="125" rx="4" fill="#2b4f6e"/><rect x="95" y="50" width="110" height="105" fill="none" stroke="#e0b04f" stroke-width="3"/><path d="M150 140V80M150 80l-22-18M150 80l22-18M150 100l-18-10M150 100l18-10" stroke="#f3dcc0" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="150" cy="66" r="9" fill="#e0b04f"/>`,
+ pillow:`<path d="M80 70q70-12 140 0q10 45 0 90q-70 12-140 0q-10-45 0-90z" fill="#c0392b"/><rect x="112" y="92" width="76" height="46" rx="4" fill="#f3dcc0"/><path d="M122 122c0-12 14-12 14 0M164 122c0-12 14-12 14 0" transform="translate(0 0)" fill="none" stroke="#1f5a55" stroke-width="5" stroke-linecap="round"/><path d="M136 122q14-18 28 0" fill="none" stroke="#1f5a55" stroke-width="5" stroke-linecap="round"/>`
+};
+const art=p=>`<svg class="art" viewBox="0 0 300 220" role="img" aria-label="${p.title}"><rect width="300" height="220" fill="${BG[p.cat]}"/><ellipse cx="150" cy="182" rx="80" ry="8" fill="#000" opacity=".08"/>${ART[p.art]}</svg>`;
+const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ')+' ₸';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rating=id=>{const r=REV[id]||[];return r.length?(r.reduce((a,x)=>a+x[1],0)/r.length):0};
+const $=id=>document.getElementById(id);
+
+let store={};try{store=JSON.parse(localStorage.getItem('sb')||'{}')}catch(e){}
+let cart=store.cart||{},wish=new Set(store.wish||[]),user=store.user||null,orders=store.orders||[];
+const users=[{name:"Әкімші",email:"admin@sheber.kz",pass:"admin1234",role:"admin"}];
+const save=()=>{try{localStorage.setItem('sb',JSON.stringify({cart,wish:[...wish],user,orders}))}catch(e){}};
+let F={q:"",cat:"",from:"",to:"",sort:"new",page:1};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+
+function navR(){const n=Object.values(cart).reduce((a,b)=>a+b,0);
+ $('nav').innerHTML=`<a href="#catalog">Каталог</a><a href="#api">API</a><a href="#wishlist">Таңдаулылар</a><a href="#cart">Себет${n?`<span class="badge">${n}</span>`:''}</a>`+
+ (user?`${user.role==='admin'?'<a href="#admin">Әкімші</a>':''}<a href="#orders">Кабинет</a><a href="#" id="out">Шығу</a>`:`<a href="#" id="inL">Кіру</a><a href="#" id="inR">Тіркелу</a>`);
+ if(user)$('out').onclick=e=>{e.preventDefault();user=null;save();toast('Сіз жүйеден шықтыңыз');location.hash='#catalog';route()};
+ else{$('inL').onclick=e=>{e.preventDefault();openAuth(false)};$('inR').onclick=e=>{e.preventDefault();openAuth(true)}}}
+
+function card(p){return `<div class="card" data-id="${p.id}">${art(p)}<div class="cb"><span class="cat">${CATS[p.cat]}</span><h4>${p.title}</h4><div class="who">${MASTERS[p.m][0]}, ${MASTERS[p.m][1]}</div><div class="row"><span class="price">${fmt(p.price)}</span><button class="btn sm" data-add="${p.id}">Себетке</button></div></div></div>`}
+function bindCards(root){root.querySelectorAll('[data-add]').forEach(b=>b.onclick=e=>{e.stopPropagation();add(+b.dataset.add,1)});root.querySelectorAll('.card').forEach(c=>c.onclick=()=>location.hash='#product-'+c.dataset.id)}
+function add(id,q){const p=P.find(x=>x.id===id);const have=cart[id]||0;if(have+q>p.stock){toast(`Қоймада тек ${p.stock} дана бар`);return}cart[id]=have+q;save();navR();toast('Себетке қосылды')}
+
+function catalog(){
+ const app=$('app');
+ app.innerHTML=`<section class="hero"><div><h1>Шеберлердің қолынан шыққан бұйымдар</h1><p>Киіз, керамика, ағаш, былғары және зергерлік бұйымдар — Қазақстан шеберлерінен тікелей</p></div><div class="cnt">${P.length} бұйым</div></section>
+ <div class="layout"><form class="box side" id="flt"><h3>Іздеу және сүзгі</h3>
+ <label for="fq">Атауы</label><input id="fq" placeholder="мысалы, кесе" value="${esc(F.q)}">
+ <label for="fc">Санат</label><select id="fc"><option value="">Барлығы</option>${CATS.map((c,i)=>`<option value="${i}" ${F.cat===String(i)?'selected':''}>${c}</option>`).join('')}</select>
+ <label>Бағасы, ₸</label><div class="two"><input id="ff" inputmode="numeric" placeholder="бастап" value="${esc(F.from)}"><input id="ft" inputmode="numeric" placeholder="дейін" value="${esc(F.to)}"></div>
+ <label for="fs">Сұрыптау</label><select id="fs">${[["new","Жаңалары"],["cheap","Арзаны"],["exp","Қымбаты"],["name","Атауы"]].map(([v,t])=>`<option value="${v}" ${F.sort===v?'selected':''}>${t}</option>`).join('')}</select>
+ <button class="btn full">Көрсету</button><p style="margin:14px 0 0"><a href="#" id="clr">Сүзгіні тазалау</a></p></form>
+ <section><p class="found" id="found"></p><div class="grid" id="grid"></div><div class="pager" id="pager"></div></section></div>`;
+ $('flt').onsubmit=e=>{e.preventDefault();F={q:$('fq').value.trim(),cat:$('fc').value,from:$('ff').value.trim(),to:$('ft').value.trim(),sort:$('fs').value,page:1};list()};
+ $('clr').onclick=e=>{e.preventDefault();F={q:"",cat:"",from:"",to:"",sort:"new",page:1};catalog()};
+ list()}
+function list(){
+ let r=P.filter(p=>(!F.q||(p.title+' '+MASTERS[p.m][0]).toLowerCase().includes(F.q.toLowerCase()))&&(F.cat===''||p.cat===+F.cat)&&(!F.from||p.price>=+F.from)&&(!F.to||p.price<=+F.to));
+ r.sort({new:(a,b)=>b.id-a.id,cheap:(a,b)=>a.price-b.price,exp:(a,b)=>b.price-a.price,name:(a,b)=>a.title.localeCompare(b.title,'kk')}[F.sort]);
+ const pages=Math.max(1,Math.ceil(r.length/8));F.page=Math.min(F.page,pages);
+ $('found').textContent=`Табылды: ${r.length} · ${F.page}/${pages} бет`;
+ $('grid').innerHTML=r.length?r.slice((F.page-1)*8,F.page*8).map(card).join(''):`<div class="empty box" style="grid-column:1/-1">Сүзгі бойынша бұйым табылмады</div>`;
+ $('pager').innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button class="${i+1===F.page?'on':''}" data-p="${i+1}">${i+1}</button>`).join(''):'';
+ $('pager').querySelectorAll('button').forEach(b=>b.onclick=()=>{F.page=+b.dataset.p;list();scrollTo({top:0,behavior:'smooth'})});
+ bindCards($('grid'))}
+
+function product(id){
+ const p=P.find(x=>x.id===id);if(!p){$('app').innerHTML=`<div class="box empty"><h2>404</h2>Бұйым табылмады. <a href="#catalog">Каталогқа оралу</a></div>`;return}
+ const M=MASTERS[p.m],rv=REV[id]||[],rt=rating(id);
+ $('app').innerHTML=`<a class="back" href="#catalog">← Каталогқа оралу</a>
+ <div class="box pd" style="padding:28px">${art(p)}<div><span class="cat" style="text-transform:none;font-size:15px">${CATS[p.cat]}</span><h1>${p.title}</h1>
+ <div class="stars">${rv.length?`★ ${rt.toFixed(1)} · ${rv.length} пікір`:'Әзірге пікір жоқ'}</div><div class="big">${fmt(p.price)}</div><p>${p.desc}</p>
+ <div class="meta">Материалы: <b>${p.mat}</b><br>Шебер: <b>${M[0]}</b> (${M[1]})<br>Қоймада: <b>${p.stock} дана</b></div>
+ <div class="buy"><input id="pq" type="number" min="1" max="${p.stock}" value="1" aria-label="Саны"><button class="btn" id="pAdd">Себетке қосу</button><button class="btn ghost" id="pW">${wish.has(id)?'♥':'♡'} Таңдаулы</button></div>
+ <p class="meta">${M[2]}</p></div></div>
+ <div class="box rev"><h2>Пікірлер</h2><div id="rvs">${rv.length?rv.map(r=>`<div class="rv"><b>${esc(r[0])}</b> <span class="stars">${'★'.repeat(r[1])}</span><br>${esc(r[2])}</div>`).join(''):'<p class="meta">Бірінші болып пікір қалдырыңыз.</p>'}</div>
+ <h3>Пікір қалдыру</h3>${user?`<form class="rform" id="rf"><select id="rs">${[5,4,3,2,1].map(n=>`<option>${n}</option>`).join('')}</select><input id="rt" placeholder="Бұйым туралы пікіріңіз"><button class="btn">Жіберу</button></form><div class="err" id="rErr"></div>`:`<p class="meta">Пікір жазу үшін <a href="#" id="rIn">жүйеге кіріңіз</a>.</p>`}</div>`;
+ $('pAdd').onclick=()=>{const q=Math.max(1,parseInt($('pq').value)||1);add(id,q)};
+ $('pW').onclick=()=>{wish.has(id)?wish.delete(id):wish.add(id);save();product(id);toast(wish.has(id)?'Таңдаулыларға қосылды':'Таңдаулылардан алынды')};
+ if(user)$('rf').onsubmit=e=>{e.preventDefault();const t=$('rt').value.trim();if(t.length<3){$('rErr').textContent='Пікір кемінде 3 таңбадан тұруы керек';return}
+  (REV[id]=REV[id]||[]).find(r=>r[0]===user.name)?($('rErr').textContent='Бұл бұйымға пікіріңіз бар (UNIQUE)'):(REV[id].push([user.name,+$('rs').value,t]),product(id),toast('Пікір қосылды'))};
+ else $('rIn').onclick=e=>{e.preventDefault();openAuth(false)}}
+
+function cartV(){
+ const items=Object.entries(cart).map(([id,q])=>({p:P.find(x=>x.id===+id),q}));
+ if(!items.length){$('app').innerHTML=`<div class="box empty"><h2>Себет бос</h2><p><a href="#catalog">Каталогқа өту</a></p></div>`;return}
+ const total=items.reduce((a,i)=>a+i.p.price*i.q,0);
+ $('app').innerHTML=`<div class="box"><h2 style="margin-top:0">Себет</h2><div style="overflow-x:auto"><table><tr><th>Бұйым</th><th>Саны</th><th class="n">Бағасы</th><th class="n">Барлығы</th><th></th></tr>
+ ${items.map(i=>`<tr><td><a href="#product-${i.p.id}">${i.p.title}</a></td><td><div class="qty"><button data-d="${i.p.id}" aria-label="Азайту">−</button>${i.q}<button data-i="${i.p.id}" aria-label="Көбейту">+</button></div></td><td class="n">${fmt(i.p.price)}</td><td class="n">${fmt(i.p.price*i.q)}</td><td><a href="#" data-x="${i.p.id}">Жою</a></td></tr>`).join('')}</table></div>
+ <form id="ord"><div class="two" style="margin-top:16px"><div><label>Жеткізу мекенжайы</label><input id="oa" placeholder="Көкшетау, Абай к-сі 1"></div><div><label>Телефон</label><input id="op" inputmode="tel" placeholder="+7 7__ ___ __ __"></div></div><div class="err" id="oErr"></div>
+ <div class="tot"><b style="font-size:20px">Жалпы: <span class="price">${fmt(total)}</span></b><button class="btn">Тапсырысты рәсімдеу</button></div></form></div>`;
+ $('app').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{add(+b.dataset.i,1);cartV()});
+ $('app').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const id=b.dataset.d;cart[id]--;if(!cart[id])delete cart[id];save();navR();cartV()});
+ $('app').querySelectorAll('[data-x]').forEach(b=>b.onclick=e=>{e.preventDefault();delete cart[b.dataset.x];save();navR();cartV()});
+ $('ord').onsubmit=e=>{e.preventDefault();if(!user){openAuth(false);$('aErr').textContent='Тапсырыс беру үшін жүйеге кіріңіз (401)';return}
+  const a=$('oa').value.trim(),ph=$('op').value.replace(/\D/g,'');if(a.length<5){$('oErr').textContent='Мекенжай кемінде 5 таңба болуы керек';return}if(ph.length<10){$('oErr').textContent='Телефон нөмірінің форматы қате';return}
+  items.forEach(i=>i.p.stock-=i.q);orders.unshift({no:orders.length+1,email:user.email,items:items.map(i=>[i.p.title,i.q]),total,status:"Жаңа",date:new Date().toLocaleDateString('ru-RU')});cart={};save();navR();toast('Тапсырыс сәтті рәсімделді');location.hash='#orders'}}
+
+function wishV(){const r=P.filter(p=>wish.has(p.id));$('app').innerHTML=`<h2>Таңдаулылар</h2>`+(r.length?`<div class="grid" id="grid">${r.map(card).join('')}</div>`:`<div class="box empty">Таңдаулылар тізімі бос. Бұйым бетіндегі ♡ батырмасын басыңыз.</div>`);if(r.length)bindCards($('grid'))}
+
+function ordersV(){if(!user){$('app').innerHTML=`<div class="box empty"><h2>401</h2>Жеке кабинетке кіру үшін <a href="#" id="oi">жүйеге кіріңіз</a>.</div>`;$('oi').onclick=e=>{e.preventDefault();openAuth(false)};return}
+ const my=orders.filter(o=>o.email===user.email);
+ $('app').innerHTML=`<div class="box"><h2 style="margin-top:0">Жеке кабинет</h2><p class="meta">${esc(user.name)} · ${esc(user.email)} · рөлі: ${user.role==='admin'?'әкімші':'сатып алушы'}</p><h3>Тапсырыстар тарихы</h3>
+ ${my.length?`<div style="overflow-x:auto"><table><tr><th>№</th><th>Күні</th><th>Бұйымдар</th><th class="n">Сомасы</th><th>Мәртебе</th></tr>${my.map(o=>`<tr><td>${o.no}</td><td>${o.date}</td><td>${o.items.map(i=>esc(i[0])+' × '+i[1]).join('<br>')}</td><td class="n">${fmt(o.total)}</td><td><span class="st ${o.status==='Жаңа'?'':'ok'}">${o.status}</span></td></tr>`).join('')}</table></div>`:'<p class="meta">Әзірге тапсырыс жоқ.</p>'}</div>`}
+
+function adminV(){if(!user||user.role!=='admin'){$('app').innerHTML=`<div class="box empty"><h2>403</h2>Бұл бет тек әкімшіге ашық (require_admin).</div>`;return}
+ $('app').innerHTML=`<h2>Әкімшілік панель</h2><div class="stats">${[[P.length,"бұйым каталогта"],[CATS.length,"санат"],[Object.keys(MASTERS).length,"шебер"],[orders.length,"тапсырыс"]].map(s=>`<div class="box"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>
+ <div class="box"><h3 style="margin-top:0">Бұйымдар</h3><div style="overflow-x:auto"><table><tr><th>ID</th><th>Атауы</th><th>Санаты</th><th class="n">Бағасы</th><th class="n">Саны</th></tr>${P.map(p=>`<tr><td>${p.id}</td><td>${p.title}</td><td>${CATS[p.cat]}</td><td class="n">${fmt(p.price)}</td><td class="n">${p.stock}</td></tr>`).join('')}</table></div></div>
+ <div class="box" style="margin-top:18px"><h3 style="margin-top:0">Тапсырыстар</h3>${orders.length?`<table><tr><th>№</th><th>Пайдаланушы</th><th class="n">Сомасы</th><th>Мәртебе</th></tr>${orders.map((o,i)=>`<tr><td>${o.no}</td><td>${esc(o.email)}</td><td class="n">${fmt(o.total)}</td><td><select data-o="${i}" style="width:auto;padding:5px 8px">${["Жаңа","Төленді","Жеткізілді"].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('')}</table>`:'<p class="meta">Тапсырыс әлі жоқ.</p>'}</div>`;
+ $('app').querySelectorAll('[data-o]').forEach(s=>s.onchange=()=>{orders[s.dataset.o].status=s.value;save();toast('Мәртебе өзгертілді')})}
+
+function apiV(){const E=[["POST","/api/auth/register","Тіркелу"],["POST","/api/auth/login","Кіру, JWT алу"],["GET","/api/auth/me","Ағымдағы пайдаланушы"],["GET","/api/products","Каталог: іздеу, сүзгі, сұрыптау, пагинация"],["GET","/api/products/{id}","Бұйым беті"],["POST","/api/products","Бұйым қосу (әкімші)"],["PUT","/api/products/{id}","Бұйымды өзгерту (әкімші)"],["DELETE","/api/products/{id}","Бұйымды жою (әкімші)"],["GET","/api/categories","Санаттар"],["GET","/api/masters","Шеберлер"],["GET","/api/cart","Себет"],["POST","/api/cart","Себетке қосу"],["PATCH","/api/cart/{id}","Санын өзгерту"],["DELETE","/api/cart/{id}","Себеттен жою"],["POST","/api/orders","Тапсырыс рәсімдеу"],["GET","/api/orders","Тапсырыстар тарихы"],["PATCH","/api/orders/{id}/status","Мәртебе (әкімші)"],["GET","/api/products/{id}/reviews","Пікірлер"],["POST","/api/products/{id}/reviews","Пікір қалдыру"],["GET","/api/wishlist","Таңдаулылар"],["POST","/api/wishlist/{id}","Таңдаулыға қосу"],["DELETE","/api/wishlist/{id}","Таңдаулыдан алу"]];
+ $('app').innerHTML=`<div class="box"><h2 style="margin-top:0">REST API</h2><p class="meta">Толық құжаттама FastAPI арқылы автоматты жасалады: /docs (Swagger UI) және /redoc. Төменде негізгі эндпоинттер.</p><div class="api">${E.map(e=>`<div class="rv"><span class="m ${e[0]}">${e[0]}</span>${e[1]} <span style="font-family:Inter;color:var(--muted)">— ${e[2]}</span></div>`).join('')}</div></div>`}
+
+let reg=false;
+function openAuth(r){reg=r;$('nameW').style.display=r?'':'none';$('aBtn').textContent=r?'Тіркелу':'Кіру';$('tLogin').className='btn sm'+(r?' ghost':'');$('tReg').className='btn sm'+(r?'':' ghost');$('aErr').textContent='';$('auth').classList.add('on');$('aEmail').focus()}
+$('tLogin').onclick=()=>openAuth(false);$('tReg').onclick=()=>openAuth(true);$('aClose').onclick=()=>$('auth').classList.remove('on');
+$('auth').onclick=e=>{if(e.target.id==='auth')$('auth').classList.remove('on')};
+$('authF').onsubmit=e=>{e.preventDefault();const em=$('aEmail').value.trim().toLowerCase(),pw=$('aPass').value,nm=$('aName').value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$('aErr').textContent='email мекенжайының форматы қате';return}
+ if(pw.length<8){$('aErr').textContent='Құпиясөз кемінде 8 таңба болуы керек';return}
+ if(reg){if(nm.length<2){$('aErr').textContent='Аты-жөнін енгізіңіз';return}if(users.find(u=>u.email===em)){$('aErr').textContent='Бұл email тіркелген (409)';return}users.push({name:nm,email:em,pass:pw,role:"customer"})}
+ const u=users.find(u=>u.email===em&&u.pass===pw);if(!u){$('aErr').textContent='Email немесе құпиясөз қате (401)';return}
+ user={name:u.name,email:u.email,role:u.role};save();$('auth').classList.remove('on');$('authF').reset();navR();toast('Қош келдіңіз, '+u.name+'!');route()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('auth').classList.remove('on')});
+
+function route(){const h=location.hash.slice(1)||'catalog';navR();
+ if(h.startsWith('product-'))product(+h.slice(8));else({cart:cartV,wishlist:wishV,orders:ordersV,admin:adminV,api:apiV}[h]||catalog)();
+ if(!h.startsWith('product-')||true)scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
